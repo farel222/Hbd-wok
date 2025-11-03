@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ryn! 🥳</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b 0%, #feca57 50%, #4834d4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .slideshow-container {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .nav-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 107, 107, 0.8);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .nav-button:hover {
+            background: #ff6b6b;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        h1 {
+            color: #ff6b6b;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h2 {
+            color: #4834d4;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+        }
+
+        .emoji-large {
+            font-size: 5rem;
+            margin: 1rem 0;
+            animation: bounce 2s infinite;
+        }
+
+        .cake {
+            font-size: 4rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            animation: wiggle 2s infinite;
+        }
+
+        .cake:hover {
+            transform: scale(1.2);
+        }
+
+        .wish-button {
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        .wish-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: #ff0000;
+            opacity: 0;
+            animation: confetti-fall 5s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #ff6b6b, #feca57);
+            transition: width 0.3s ease;
+        }
+
+        .auto-play {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <!-- Slide 1: Pembuka -->
+        <div class="slide active">
+            <div class="slide-number">1</div>
+            <div class="emoji-large">🎉</div>
+            <h1>HAPPY BIRTHDAY RYN! 🥳</h1>
+            <p>oi rin ad slideshow spesial buat lo!</p>
+            <p>Scroll buat lanjut atau klik tombol next! 👉</p>
+            <div class="emoji-large">🎂</div>
+        </div>
+
+        <!-- Slide 2: Pujian -->
+        <div class="slide">
+            <div class="slide-number">2</div>
+            <div class="emoji-large">🌟</div>
+            <h2>Ryn,</h2>
+            <p><span class="highlight">hbd wok</span> 😼</p>
+            <p>klau ngechat jgn suka toxic yh  <span class
+
+
+            <p>btw mksih yh udh jdi my.prend🤭🤭<span class="highlight"></span>! ✨</p>
+            <div class="emoji-large">💫</div>
+        </div>
+
+        <!-- Slide 3: Game Reference -->
+        <div class="slide">
+            <div class="slide-number">3</div>
+            <div class="emoji-large">🎮</div>
+            <h2>HBD YG KE 13 THUN MY PREND..</h2>
+            <p>27 November 2012-27 November 2025<span class
+           
+         
+          <div class="emoji-large">⚡</div>
+        </div>
+
+        <!-- Slide 4: Harapan -->
+        <div class="slide">
+            <div class="slide-number">4</div>
+            <div class="emoji-large">🎁</div>
+            <h2>#RINTAMBAHTUA👎🏿</h2>
+            <p>Semua <span class="highlight">dreams come true</span>! 🌠</p>
+            <p>Dapet <span class="highlight">loot box legendary</span> kebahagiaan! 🎁</p>
+            <p>btw jan lupa gift... <span class="highlight">robux donk🧢🤭🤭</span>! </p>
+            <div class="emoji-large">🚀</div>
+        </div>
+
+        <!-- Slide 5: Interaktif -->
+        <div class="slide">
+            <div class="slide-number">5</div>
+            <div class="cake" onclick="blowCandles()">🎂</div>
+            <h2>Tiup Lilinnya wok</h2>
+            <p>Klik kuenya buat tiup lilin dan lihat keajaiban! ✨</p>
+            <button class="wish-button" onclick="createConfetti()">Lepas Konfeti! 🎊</button>
+            <p id="wishMessage"></p>
+        </div>
+
+        <!-- Slide 6: Penutup -->
+        <div class="slide">
+            <div class="slide-number">6</div>
+            <div class="emoji-large">🎊</div>
+            <h1>Sekali Lagi...</h1>
+            <p><span class="highlight">hbd ryn 🥳</span></p>
+            <p>Semoga tahun ini jadi <span class="highlight">the best year ever</span>! 💫</p>
+            <p>Cheers to more adventures together! 🥂</p>
+            <div class="emoji-large">🎉</div>
+            <p style="margin-top: 2rem;"><em>- From your online bestie -</em></p>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button class="nav-button prev" onclick="changeSlide(-1)">❮</button>
+        <button class="nav-button next" onclick="changeSlide(1)">❯</button>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar" id="progressBar"></div>
+
+        <!-- Auto Play Controls -->
+        <div class="auto-play">
+            <button class="wish-button" onclick="startAutoPlay()">▶️ Auto Play</button>
+            <button class="wish-button" onclick="stopAutoPlay()">⏸️ Pause</button>
+        </div>
+    </div>
+
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.soundjay.com/misc/sounds/happy-birthday-song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        let autoPlayInterval;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            updateProgressBar();
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlide + n);
+            resetAutoPlay();
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = progress + '%';
+        }
+
+        function startAutoPlay() {
+            stopAutoPlay();
+            autoPlayInterval = setInterval(() => {
+                changeSlide(1);
+            }, 4000); // Ganti slide setiap 4 detik
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        function resetAutoPlay() {
+            stopAutoPlay();
+            startAutoPlay();
+        }
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#feca57', '#4834d4', '#1dd1a1', '#ff9ff3', '#54a0ff'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => {
+                    confetti.remove();
+                }, 4000);
+            }
+        }
+
+        function blowCandles() {
+            const cake = document.querySelector('.cake');
+            const wishMessage = document.getElementById('wishMessage');
+            
+            cake.textContent = '🎂';
+            cake.style.animation = 'none';
+            
+            setTimeout(() => {
+                cake.textContent = '🍰';
+                cake.style.fontSize = '6rem';
+                wishMessage.innerHTML = '<span class="highlight">WISH GRANTED! Semua doa terkabul! ✨</span>';
+                createConfetti();
+                playMusic();
+            }, 500);
+        }
+
+        function playMusic() {
+            const music = document.getElementById('birthdayMusic');
+            music.play().catch(e => {
+                console.log('Autoplay diblokir, silakan klik tombol play');
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === ' ') {
+                stopAutoPlay();
+                changeSlide(1);
+            }
+        });
+
+        // Swipe untuk mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) changeSlide(1);
+            if (touchEndX > touchStartX + 50) changeSlide(-1);
+        }
+
+        // Auto start
+        window.onload = function() {
+            updateProgressBar();
+            startAutoPlay();
+            setTimeout(createConfetti, 1000);
+        }
+    </script>
+</body>
+</html>
